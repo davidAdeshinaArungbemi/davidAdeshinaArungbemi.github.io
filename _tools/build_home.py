@@ -21,7 +21,7 @@ from build_blog import load_all, month
 # Moved here unchanged from the hand-written index.html on 17 Nov 2026, when the homepage became fully generated.
 
 # the opening line and the deck under it
-H1 = "I follow what moves me, then test whether it's true."
+H1 = "I work on the relationship between people and AI, and on bringing humanistic ideas into AI."
 
 DECK = ("Stories and images let us live other lives and come back changed. I'm curious what the future looks like when people and AI can do that for each "
  'other, and I build small experiments to find out.')
