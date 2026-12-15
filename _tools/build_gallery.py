@@ -61,13 +61,21 @@ VIDEOS = {
                      "A cartoon robot fills in a story one word at a time and slowly turns into a rabbit."),
     "blue-lily": ("assets/video/blue-lily.mp4", "assets/video/blue-lily-poster.jpg", 600, 720,
                   "A blue water lily opening and then closing on dark water."),
+    # Beyond the Counted Fields (Oct 2026): a 720p web copy of _stories/animation/beyond-the-counted-fields.mp4, with
+    # its music. It is a film with sound, so it never plays by itself (see FILMS).
+    "counted-fields": ("assets/video/counted-fields.mp4", "assets/video/counted-fields-poster.jpg", 1280, 720,
+                       "A wordless painted film: a goddess made of blue starlight, a gold goddess holding scales, and a girl in a village of counted fields."),
     "story-puzzle": ("assets/video/story-puzzle.mp4", "assets/video/story-puzzle-poster.jpg", 1280, 720,
                      "Pieces of a story slotting into a puzzle board one by one."),
 }
 
+# Videos with sound: shown with their controls, never muted, looped or played by themselves.
+FILMS = {"counted-fields"}
+
 # (slug, title, medium-and-year, caption, alt)   alt is None for videos
 GROUPS = [
  ("processing", "Creative coding", None, [
+  ("counted-fields", "Beyond the Counted Fields", "Animated film, 2026, 3:07", "A film of a myth I wrote, about two goddesses: Metis, who weighs and prices everything, and Apeiron, who has no temples. It has no words or narration. The story and art direction are mine; the code and the music are Claude’s.", None),
   # Mother Nature's Rejection of Self (Oct 2026): the lead image, then the four pictures inside the essay, in story order
   ("rejecting-herself", "Mother Nature Rejecting Herself", "Processing, 2026", "Nature rebelling against itself and becoming something else: a tree pulls its roots out of the cracked ground, its leaves fall, and its top branches straighten into lines that end in stars. The lead image for my essay Mother Nature’s Rejection of Self.", "Black ink on parched paper: a tree lifted out of cracked ground with a few roots still holding, leaves falling to the left, and its upper branches turning into a lattice of straight lines and stars."),
   ("one-small-world", "One small world", "Processing, 2026", "Her world, small and alive, far out on its orbit under a huge sun, its planets and the stars. Inside the essay Mother Nature’s Rejection of Self.", "A small globe with a few trees on top, far out on a dashed orbit below a huge sun with straight and wavy rays, three planets and scattered stars, in black ink on parched paper."),
@@ -203,6 +211,9 @@ def img_tag(slug, alt, sizes, eager=False):
 
 def video_tag(slug):
     src, poster, w, h, label = VIDEOS[slug]
+    if slug in FILMS:
+        return (f'<video src="/{src}" poster="/{poster}" playsinline preload="none" controls '
+                f'width="{w}" height="{h}" aria-label="{html.escape(label, quote=True)}"></video>')
     return (f'<video src="/{src}" poster="/{poster}" data-inview muted loop playsinline preload="none" controls '
             f'width="{w}" height="{h}" aria-label="{html.escape(label, quote=True)}"></video>')
 

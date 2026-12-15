@@ -191,7 +191,11 @@ def check_page(page):
         if k.tag == "img" and not (k.attrs.get("width") and k.attrs.get("height")): notes.append(f"line {k.line}: img without width/height ({k.attrs.get('src')})")
         if k.tag == "button" and not name_of(k): errors.append(f"line {k.line}: button without a name")
         if k.tag == "a" and "href" in k.attrs and not hidden_from_at(k) and not name_of(k): errors.append(f"line {k.line}: link without a name ({k.attrs['href']})")
-        if k.tag == "video" and not ("muted" in k.attrs and "playsinline" in k.attrs): errors.append(f"line {k.line}: video without muted and playsinline")
+        # a video that plays by itself must be muted and inline; a film with sound (controls, never playing by
+        # itself, like Beyond the Counted Fields on Worlds) is the one kind allowed to keep its sound
+        if k.tag == "video" and not ("muted" in k.attrs and "playsinline" in k.attrs):
+            if "data-inview" in k.attrs or "autoplay" in k.attrs or "controls" not in k.attrs:
+                errors.append(f"line {k.line}: video without muted and playsinline")
         if k.tag in ("link", "script") and re.match(r"https?://", k.attrs.get("href", k.attrs.get("src", "")) or ""):
             if not (k.tag == "link" and k.attrs.get("rel") in ("canonical", "alternate")):
                 errors.append(f"line {k.line}: <{k.tag}> fetched from another site")
