@@ -28,6 +28,7 @@ SHORT = {
     "passage-game": "A robot rebuilds a passage from Watership Down and turns into a rabbit along the way.",
     "blue-lily": "A blue water lily opening, drawn frame by frame in code.",
     "story-puzzle": "A story built piece by piece, with every action marked right, wrong or neutral.",
+    "game-tree": "The games a language model played while learning the passage game, drawn as a tree as training goes on.",
 }
 
 # The homepage screen's clips, in order: (a piece in GROUPS that has a video, the file it plays, seconds on screen,
@@ -46,7 +47,9 @@ CLIPS = [("water-town", "assets/video/clip-water-town.mp4", 14, None),
            "A robot arm in Blender picks up a cube, swings it round and puts it down.")),
          ("blue-lily", "assets/video/blue-lily.mp4", 8, None),
          ("story-puzzle", "assets/video/clip-story-puzzle.mp4", 18, None),
-         ("blender-animation", "assets/video/blender-animation.mp4", 7, None)]
+         ("blender-animation", "assets/video/blender-animation.mp4", 7, None),
+         # 16 Dec 2026, his pick "Game tree growing": the first 14 seconds of the Worlds copy (steps 1 to about 130)
+         ("game-tree", "assets/video/clip-game-tree.mp4", 14, None)]
 
 VIDEOS = {
     "robot-arm": ("assets/video/robot-arm.mp4", "assets/video/robot-arm-poster.jpg", 1280, 792,
@@ -65,6 +68,10 @@ VIDEOS = {
     # its music. It is a film with sound, so it never plays by itself (see FILMS).
     "counted-fields": ("assets/video/counted-fields.mp4", "assets/video/counted-fields-poster.jpg", 1280, 720,
                        "A wordless painted film: a goddess made of blue starlight, a gold goddess holding scales, and a girl in a village of counted fields."),
+    # The game tree (16 Dec 2026): reader/results_v5/figures/tree_growth.mp4 from environment_design, with white boxes
+    # over its two corners, which show the run's rewards (unpublished), so only the tree and its slot labels remain.
+    "game-tree": ("assets/video/game-tree.mp4", "assets/video/game-tree-poster.jpg", 1280, 720,
+                  "A fan of thin lines branching from one point, growing denser and then thinning to one thick line."),
     "story-puzzle": ("assets/video/story-puzzle.mp4", "assets/video/story-puzzle-poster.jpg", 1280, 720,
                      "Pieces of a story slotting into a puzzle board one by one."),
 }
@@ -84,6 +91,11 @@ GROUPS = [
   ("her-authority-weakens", "Her authority weakens", "Processing, 2026", "Ice melting, land cracking under the sun, a forest cut down, and above them her chain: cracked, then split, then broken. Inside the essay Mother Nature’s Rejection of Self.", "Three framed panels under a hanging chain: a melting iceberg, cracked dry land under a hot sun with a dead tree, and tree stumps with one tree falling. The chain is cracked over the first panel, split over the second and broken over the third."),
   # Environment design films (Nov 2026), newest first; the words come from each sketch's own notes
   ("passage-game", "The passage game", "Processing, 2026", "A scene from a short film about the passage game. The robot is a language model learning to rebuild a story one piece at a time, and the names it puts in change it: “digger” gives it paws, “listener” ears and “runner” long legs. The story is from Richard Adams’s Watership Down.", None),
+  # The passage game as a tree (16 Dec 2026), from environment_design/reader/results_v5/figures, drawn by
+  # game_tree_v5.py from the run's own games (right or wrong picks only, no passage text).
+  ("game-tree", "The passage game, as a tree", "Python, 2026", "The games a language model played while it learned the passage game, five training steps at a time, from step 1 to step 300. A game starts at the bottom and moves out one slot at a time. Branches split where games made different picks, and a branch that stops short is a game that ran out of tries.", None),
+  ("game-tree-crown", "The passage game: every game, one tree", "Python, 2026", "The 1,456 games of the first 91 training steps, drawn as one tree. Colour shows when in training a game was played.", "A fan-shaped tree of thin violet, pink and peach lines, branching up from one point at the bottom to a curved rim."),
+  ("game-tree-explainer", "How to read the tree", "Python, 2026", "One game drawn as a line, then three games from the same training step drawn over each other, then every game bent into a circle.", "A three-part diagram: a green line across ten slots with red marks where picks were wrong, three lines that share a start and then split, and a small round tree on black with a colour key."),
   ("blue-lily", "Blue water lily, opening", "Processing, 2026", "A blue water lily opening and closing on dark water. Every frame is drawn in code, including the light coming through the petals and the reflection.", None),
   ("story-puzzle", "The story puzzle", "Processing, 2026", "An animated sketch of the Moral Story Puzzle, a game for training language models. The story is built piece by piece, and each action gets a verdict (right, wrong or neutral) that clips in underneath it. Outcomes don’t get a verdict. The story here is the wolf and the crane.", None),
   ("water-town", "Water Town", "Processing, 2026", "A watercolour town from above, and one slow morning on it.", None),
