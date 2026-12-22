@@ -67,7 +67,7 @@ VIDEOS = {
     # Beyond the Counted Fields (Oct 2026): a 720p web copy of _stories/animation/beyond-the-counted-fields.mp4, with
     # its music. It is a film with sound, so it never plays by itself (see FILMS).
     "counted-fields": ("assets/video/counted-fields.mp4", "assets/video/counted-fields-poster.jpg", 1280, 720,
-                       "A wordless painted film: a goddess made of blue starlight, a gold goddess holding scales, and a girl in a village of counted fields."),
+                       "A wordless painted film: a goddess made of blue starlight, a goddess made of gold starlight, and a girl in a village of counted fields."),
     # The game tree (16 Dec 2026): reader/results_v5/figures/tree_growth.mp4 from environment_design, with white boxes
     # over its two corners, which show the run's rewards (unpublished), so only the tree and its slot labels remain.
     "game-tree": ("assets/video/game-tree.mp4", "assets/video/game-tree-poster.jpg", 1280, 720,

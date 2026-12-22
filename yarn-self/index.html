@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Yarn Self, David Adeshina Arungbemi</title>
+<meta name="description" content="Yarn Self. Processing, December 2026, web version.">
+<meta name="theme-color" content="#CEC6B6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yarn Self">
+<meta property="og:description" content="Processing, December 2026, web version.">
+<meta property="og:image" content="https://davidadeshinaarungbemi.github.io/yarn-self/poster.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="754">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/seal-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/img/seal-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/seal-180.png">
+<link rel="stylesheet" href="yarn-self.css?v=2">
+</head>
+<body>
+<main class="page">
+  <header class="head">
+    <div class="head-title">
+      <h1>Yarn Self</h1>
+      <p class="meta">Processing, December 2026 · web version</p>
+    </div>
+    <p class="words">When I read in Hoel and Aguirre’s paper <a href="https://therightsmonster.org/"><i>The Rights Monster</i></a> that consciousness in humans arises from “neural dynamics that are coherent”, I imagined strings bound around a ball. Bound together around it, there is a self. Bound loosely, there is no coherent self.</p>
+  </header>
+
+  <section class="stage" id="stage">
+    <canvas id="cv-thread" role="img" aria-label="A firm ball of yarn wound from one thread, next to a loose hollow ball of cut pieces. Both lie on linen."></canvas>
+    <canvas id="cv-pieces" aria-hidden="true"></canvas>
+    <noscript><img class="still" src="poster.jpg" width="1600" height="754" alt="A firm ball of yarn wound from one thread, next to a loose hollow ball of cut pieces. Both lie on linen."></noscript>
+
+    <div class="cell">
+      <div class="space" id="space-thread"></div>
+      <div class="cap">
+        <p class="tag">Biological</p>
+        <p class="line">One thread.</p>
+        <p class="how">Pull the end of the thread.</p>
+        <p class="keys"><button type="button" id="thread-pull">Pull the thread</button><button type="button" id="thread-drop" disabled>Let go</button></p>
+      </div>
+    </div>
+
+    <div class="cell">
+      <div class="space" id="space-pieces"></div>
+      <div class="cap">
+        <p class="tag">Language model</p>
+        <p class="line">Cut pieces.</p>
+        <p class="how">Pull any piece.</p>
+        <p class="keys"><button type="button" id="piece-pull">Pull a piece</button><button type="button" id="piece-drop" disabled>Let go</button></p>
+      </div>
+    </div>
+
+    <div class="foot">
+      <button type="button" id="again" class="again">Wind again</button>
+      <a class="name" href="/">David Adeshina Arungbemi</a>
+    </div>
+  </section>
+</main>
+<script src="yarn-self.js?v=2"></script>
+</body>
+</html>
