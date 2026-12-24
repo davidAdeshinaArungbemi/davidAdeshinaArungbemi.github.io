@@ -31,7 +31,7 @@ PROJECTS = [
     ("Notebooks/vq-vae-codeword-visualisation-and-sequencing.pdf", "assets/cards/codebook-genome.jpg", "Python · notebook · 2025", "Codebook Genome",
      "A VQ-VAE turns each small image into a sequence of 64 codes, and the notebook reads them like DNA: as a strand, a grid and a ring, so every image has its own genome.", []),
     ("Notebooks/deterministic-inpainting.pdf", "assets/cards/inpainting.jpg", "Python · notebook · 2025", "Deterministic Inpainting",
-     "Restoring Symbolist paintings from WikiArt with 30% of their pixels knocked out. The model works patch by patch and also predicts which pixels were missing. The results keep the colour and layout but stay blurry.", []),
+     "Restoring Symbolist paintings from WikiArt with 30% of their pixels knocked out. The model works patch by patch. The results keep the colour and layout but stay blurry.", []),
     (DAVID + "Narrative-Technical-Embedding-Space", "assets/cards/narrative-technical.jpg", "Python · 2025", "Narrative–Technical Embedding Space",
      "Teaching a model to tell stories apart from technical writing, as a first step toward translating between them.", []),
     (DAVID + "Tarot-VAE", "assets/cards/tarot-vae.jpg", "Python · 2025", "Tarot-VAE",
