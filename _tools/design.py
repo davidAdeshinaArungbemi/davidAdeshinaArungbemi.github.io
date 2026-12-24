@@ -331,6 +331,8 @@ def pictures():
         add(p[1])
     for p in build_home.PUBS:
         add(p["img"])
+    for b in build_home.BOOKS:
+        add(b[1])
     add(build_home.ART["src"])
     return pics
 

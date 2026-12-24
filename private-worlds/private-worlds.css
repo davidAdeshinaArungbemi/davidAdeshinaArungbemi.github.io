@@ -1,35 +1,28 @@
-/* Private Worlds. */
+/* Private Worlds: the book's own look, kept to its section. The site's header and footer around it come from
+   /assets/design/style.css (fonts too), and follow the site's light and dark schemes. */
 
-@font-face { font-family: "Space Grotesk"; src: url("/assets/fonts/space-grotesk-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Space Grotesk"; src: url("/assets/fonts/space-grotesk-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Source Serif 4"; src: url("/assets/fonts/source-serif-4.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
-@font-face { font-family: "Source Serif 4"; src: url("/assets/fonts/source-serif-4-italic.woff2") format("woff2"); font-weight: 400 700; font-style: italic; font-display: swap; }
-
-:root { color-scheme: light; --ink: #141A20; --soft: #424B55; --line: #D9DEE6; --paper: #FFFFFF; --phil: #5B3F9E; }
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-html, body { margin: 0; background: var(--paper); color: var(--ink); }
-body { font: 400 18px/1.55 "Source Serif 4", Georgia, serif; }
-a { color: inherit; }
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-section { padding: 56px 0 64px; }
-.tag { font: 500 13px/1.2 "Space Grotesk", system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 10px; color: var(--phil); }
-h1 { font: 500 clamp(32px, 5.4vw, 54px)/1.03 "Space Grotesk", system-ui, sans-serif; letter-spacing: -.02em; margin: 0 0 10px; }
-.sub { font-style: italic; color: var(--soft); margin: 0 0 6px; }
-.pen { font: 400 16px/1.3 "Space Grotesk", system-ui, sans-serif; color: var(--soft); margin: 0 0 18px; }
-p { margin: 0 0 14px; max-width: 62ch; }
-.btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 0; }
-.btn { display: inline-block; padding: 12px 18px; font: 500 15px/1 "Space Grotesk", system-ui, sans-serif; text-decoration: none; border: 1.5px solid var(--ink); }
-.btn.solid { background: var(--ink); color: #fff; }
-.btn:focus-visible, a:focus-visible { outline: 2px solid var(--phil); outline-offset: 3px; }
-.two { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 36px; align-items: start; }
-.two .cover img { display: block; width: 100%; height: auto; box-shadow: 0 6px 22px rgba(0, 0, 0, .22); }
-.viewer { margin-top: 26px; }
-.viewer iframe { display: block; width: 100%; height: 88vh; min-height: 640px; border: 1px solid var(--line); background: #f3f4f6; }
-.note { font: 400 14px/1.4 "Space Grotesk", system-ui, sans-serif; color: var(--soft); margin: 10px 0 0; }
+.phil { --pw-ink: #141A20; --pw-soft: #424B55; --pw-line: #D9DEE6; --pw-paper: #FFFFFF; --pw-accent: #5B3F9E;
+  color-scheme: light; background: var(--pw-paper); color: var(--pw-ink);
+  font: 400 18px/1.55 "Source Serif 4", Georgia, serif; padding: 56px 0 64px; }
+.phil a { color: inherit; }
+.phil .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.phil .tag { font: 500 13px/1.2 "Space Grotesk", system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 10px; color: var(--pw-accent); }
+.phil h1 { font: 500 clamp(32px, 5.4vw, 54px)/1.03 "Space Grotesk", system-ui, sans-serif; letter-spacing: -.02em; margin: 0 0 10px; }
+.phil .sub { font-style: italic; color: var(--pw-soft); margin: 0 0 6px; }
+.phil .pen { font: 400 16px/1.3 "Space Grotesk", system-ui, sans-serif; color: var(--pw-soft); margin: 0 0 18px; }
+.phil p { margin: 0 0 14px; max-width: 62ch; }
+.phil .btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 0; }
+.phil .btn { display: inline-block; padding: 12px 18px; font: 500 15px/1 "Space Grotesk", system-ui, sans-serif; text-decoration: none; border: 1.5px solid var(--pw-ink); }
+.phil .btn.solid { background: var(--pw-ink); color: #fff; }
+.phil .btn:focus-visible, .phil a:focus-visible { outline: 2px solid var(--pw-accent); outline-offset: 3px; }
+.phil .two { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 36px; align-items: start; }
+.phil .two .cover img { display: block; width: 100%; height: auto; box-shadow: 0 6px 22px rgba(0, 0, 0, .22); }
+.phil .viewer { margin-top: 26px; }
+.phil .viewer iframe { display: block; width: 100%; height: 88vh; min-height: 640px; border: 1px solid var(--pw-line); background: #f3f4f6; }
+.phil .note { font: 400 14px/1.4 "Space Grotesk", system-ui, sans-serif; color: var(--pw-soft); margin: 10px 0 0; }
 @media (max-width: 720px) {
-  section { padding: 36px 0 48px; }
-  .two { grid-template-columns: 1fr; gap: 22px; }
-  .two .cover { max-width: 240px; }
-  .viewer { display: none; }
+  .phil { padding: 36px 0 48px; }
+  .phil .two { grid-template-columns: 1fr; gap: 22px; }
+  .phil .two .cover { max-width: 240px; }
+  .phil .viewer { display: none; }
 }

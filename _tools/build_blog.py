@@ -366,7 +366,7 @@ def render_index(posts):
 def write_sitemap(posts):
     """sitemap.xml at the root: the public pages only, never for/, docs/ or Notebooks/."""
     pages = ["/", "/images.html", "/cv.html", "/articles/",
-             "/aesthetics/", "/minds/", "/projects/", "/stories-and-ai/", "/visualisation/"]
+             "/aesthetics/", "/minds/", "/projects/", "/stories-and-ai/", "/visualisation/", "/private-worlds/"]
     urls = [f"  <url><loc>{SITE}{page}</loc></url>" for page in pages]
     urls += [f"  <url><loc>{SITE}/articles/{p['slug']}/</loc><lastmod>{p['date']}</lastmod></url>" for p in posts]
     Path("sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -383,7 +383,7 @@ def build():
         (OUT / p["slug"] / "index.html").write_text(page, encoding="utf-8")
     (OUT / "index.html").write_text(render_index(posts), encoding="utf-8")
     write_sitemap(posts)
-    print(f"articles/: {len(posts)} articles · sitemap.xml: {9 + len(posts)} pages")
+    print(f"articles/: {len(posts)} articles · sitemap.xml: {10 + len(posts)} pages")
     design.finish()
 
 if __name__ == "__main__":

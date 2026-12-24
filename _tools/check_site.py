@@ -25,6 +25,7 @@ def public_pages():
     pages = ["index.html", "cv.html", "images.html", "404.html", "articles/index.html", "projects/index.html"]
     pages += sorted(str(p) for p in Path("articles").glob("*/index.html"))
     pages += [f"{t}/index.html" for t in ("stories-and-ai", "aesthetics", "visualisation", "minds")]
+    pages += ["private-worlds/index.html"]          # written by hand, public since 24 Dec 2026
     return pages
 
 class Node:

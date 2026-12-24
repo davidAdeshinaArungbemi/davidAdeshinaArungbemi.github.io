@@ -74,6 +74,14 @@ SELECTED = 'dream-a-better-dream'
 
 SELECTED_LABEL = 'Selected article'
 
+# writing that lives on its own page rather than in _writing/, shown first under Essays (every kind that isn't an
+# experiment goes there): (link, card picture, label, title, line). Private Worlds, made visible 24 Dec 2026 at his
+# word ("it should be visisble"); the label and line are from private-worlds/index.html. The picture is a 4:3 crop of
+# private-worlds/private-worlds.jpg (rows 170 to 695), so the card shows her head and hands.
+BOOKS = [('/private-worlds/', '/assets/cards/private-worlds.jpg', 'Myth · 2026', 'Private Worlds',
+          'The problem of other minds: no creature can stand inside the experience of another, and each of us must model the others from the '
+          'outside, through the narrow aperture of our own.')]
+
 WORLDS_INTRO = "Things that don't exist until someone makes them, in code, in 3D with Blender, and by hand."
 
 CONTACT_LEDE = "If you like what I do — or disagree with any of it — I'd like to hear from you."
@@ -100,6 +108,10 @@ def article_card(p, home):
     group = "experiment" if "experiment" in p["kind"].lower() else "essay"
     return design.card(f"/articles/{p['slug']}/", design.smaller(p["cover"]), f"{p['kind']} · {month(p['date'])}", p["title"], p["line"],
                        p.get("tags", ()), group=group, topics=topics_of("article", p["slug"]), home=home, level=4)
+
+def book_card(b):
+    link, img, label, title, line = b
+    return design.card(link, img, label, title, line, group="essay", home=True, level=4)
 
 def project_card(p, home):
     link, img, kind, title, line, extras = p
@@ -180,7 +192,7 @@ def page():
         f'<div class="suzume" id="suzume"><img src="/assets/img/seal.png" alt="" width="40" height="39"><p>{SUZUME}</p></div>'
         + feature
         + f'<div class="group" data-lens-group><h3 class="group-title">Experiments</h3>{design.cards([article_card(p, p["slug"] in home_posts) for p in exp])}</div>'
-        + f'<div class="group" data-lens-group><h3 class="group-title">Essays</h3>{design.cards([article_card(p, p["slug"] in home_posts) for p in ess])}</div>'
+        + f'<div class="group" data-lens-group><h3 class="group-title">Essays</h3>{design.cards([book_card(b) for b in BOOKS] + [article_card(p, p["slug"] in home_posts) for p in ess])}</div>'
         + design.more([("All articles →", "/articles/"), ("Suzume on Medium →", design.MEDIUM)]), lensed=True)
     projects_html = design.section("projects", "Projects",
         design.cards([project_card(p, p[3] in first) for p in projects])
