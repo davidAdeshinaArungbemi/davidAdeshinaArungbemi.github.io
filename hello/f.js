@@ -334,9 +334,29 @@
   window.addEventListener('popstate', arrive);
   window.addEventListener('resize', function () { var d = current(); if (d) { if (wide.matches && !d.dataset.at) show(d, ''); fit(); } if (sheet && !wide.matches) window.full.set(shelf, true); });
   window.addEventListener('load', function () {           // once the page is up, fetch what each card opens on
-    new Image().src = 'worlds.jpg';
+    new Image().src = 'worlds.jpg?v=9c431c14';
     document.querySelectorAll('[data-start] img').forEach(function (img) { img.loading = 'eager'; });
   });
+  /* The opening always fits the screen (David: "everything was supposed to fit"). The pictures get exactly the height that the
+     words around them leave free. The numbers for --rest in f.css are only the starting point until this has run. */
+  var head = document.querySelector('.head'), about = document.querySelector('.about'), now = document.querySelector('.now');
+  function px(el, name) { return parseFloat(getComputedStyle(el)[name]) || 0; }
+  function words(card) {                                  // a card's height without its picture
+    var line = card.querySelector('.door-line'), range = document.createRange(), h = px(card, 'borderTopWidth');
+    range.selectNodeContents(line);
+    if (line.offsetHeight) h += range.getClientRects().length * px(line, 'lineHeight') + px(line, 'paddingBottom');
+    return h + card.querySelector('.door-title').offsetHeight + card.querySelector('.door-count').offsetHeight;
+  }
+  function measure() {
+    if (!wide.matches || body.classList.contains('is-open')) return;
+    var cards = [].map.call(document.querySelectorAll('.door-card'), words);
+    root.style.setProperty('--rest', Math.ceil(head.offsetHeight + px(intro, 'paddingTop') + px(intro, 'paddingBottom') +
+      Math.max(about.offsetHeight, now.offsetHeight) + Math.max.apply(null, cards) + px(row.parentNode, 'paddingBottom')) + 'px');
+  }
+  window.addEventListener('resize', measure);
+  if (document.fonts) document.fonts.ready.then(measure);
+  if (window.ResizeObserver) [head, intro, about, now].forEach(function (el) { new ResizeObserver(measure).observe(el); });
+  measure();
   var first = read();
   lay(first && !first.over ? first : null);
   if (first && first.over) openOver(first.over); else under = location.hash;
