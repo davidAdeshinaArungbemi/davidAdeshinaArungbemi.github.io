@@ -1,0 +1,15 @@
+/* This view's reading pages (articles, Private Worlds, CV). The words are laid out by the original's style.css;
+   this adds the five cards as a row of bars, so every kind of work is one press away. */
+.bars { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; padding: 4px var(--edge) 0; }
+.bars a { display: grid; place-items: center start; min-height: 48px; padding: 0 1.2rem; background: var(--accent); color: var(--on-accent); font: 500 1.05rem/1.2 var(--sans); text-decoration: none; }
+.bars a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
+.bars a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 0; }
+.foot { padding: 1.5rem var(--edge); border-top: 1px solid var(--line); color: var(--ink-2); font: 400 1rem/1.4 var(--sans); }
+.phil { margin-top: 24px; }
+/* opened inside hello: its header, bars and footer are already around the page */
+.is-inside :is(.head, .bars, .foot, .skip) { display: none; }
+@media (max-width: 860px) {
+  .bars { grid-template-columns: repeat(5, auto); gap: 5px; }
+  .bars a { place-items: center; padding: .3rem .2rem; font-size: clamp(.66rem, 3.2vw, 1rem); }
+}
+@media print { .bars, .foot { display: none !important; } }

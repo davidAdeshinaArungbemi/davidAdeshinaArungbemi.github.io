@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-direction="hello" data-default-scheme="dark" data-mood="topic-minds">
+<head>
+<script src="../../inside.js" data-to="#articles/self-reasoning-system/read"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Self-Reasoning System · Suzume</title>
+<meta name="description" content="A sketch of Leah, a system that reasons by moving through vector space, with every step readable.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="A Self-Reasoning System · Suzume">
+<meta property="og:description" content="A sketch of Leah, a system that reasons by moving through vector space, with every step readable.">
+<meta property="og:image" content="https://davidadeshinaarungbemi.github.io/articles/self-reasoning-system/cover-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0D1014" data-follow>
+<link rel="icon" href="/assets/img/seal-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="/assets/design/style.css">
+<link rel="stylesheet" href="/assets/design/moods.css">
+<link rel="stylesheet" href="../../shell.css">
+<script src="/assets/design/scheme.js"></script>
+<link rel="stylesheet" href="../../page.css">
+<script defer src="/assets/design/mood.js"></script>
+<script defer src="/assets/design/page.js"></script>
+</head>
+<body>
+<div class="read-progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="glow" aria-hidden="true"></div>
+<header class="head">
+  <a class="name" href="../../">David Adeshina Arungbemi</a>
+  <span class="pen">also writes as <a href="https://suzume1.medium.com/"><img src="/assets/img/seal.png" alt="" width="16" height="16">Suzume</a></span>
+  <button class="scheme" type="button" data-scheme-toggle aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.8a8.2 8.2 0 0 0 0 16.4z" fill="currentColor"/></svg></button>
+  <nav class="nav" aria-label="Site"><a href="../../cv/">CV</a><button type="button" popovertarget="contact">Contact</button></nav>
+</header>
+<nav class="bars" aria-label="Work"><a href="../../#publications" data-mood="topic-stories-and-ai">Publications</a><a href="../../#articles/self-reasoning-system" data-mood="topic-aesthetics" aria-current=true>Articles</a><a href="../../#projects" data-mood="topic-visualisation">Projects</a><a href="../../#worlds" data-mood="topic-minds">Worlds</a><a href="../../#magazine" data-mood="articles-four-agents-07">Magazine</a></nav>
+<main class="post" id="main">
+<article>
+<header class="post-head"><div class="post-wrap">
+<p class="post-kicker"><a href="../../#articles/self-reasoning-system">Articles</a> <span aria-hidden="true">·</span> Essay <span aria-hidden="true">·</span> <time datetime="2025-11-03">3 Nov 2025</time> <span aria-hidden="true">·</span> 2 min read</p>
+<h1>A Self-Reasoning System</h1>
+<p class="post-byline"><img alt="" height="22" src="/assets/img/seal-64.png" width="22"/> Suzume <span>· David Adeshina Arungbemi</span></p>
+</div></header>
+
+<div class="post-body">
+<figure data-mood="articles-self-reasoning-system-01"><img alt="Diagram of the reasoning model in hand-drawn boxes: a sentence transformer feeds the reasoning embedding layer, reasoning core with memory, end controller, unembedding layer and decoder. A note lists four areas of analysis for interpretability." decoding="async" fetchpriority="high" height="801" loading="eager" sizes="(min-width: 940px) 900px, 100vw" src="/articles/self-reasoning-system/01.jpg" srcset="/articles/self-reasoning-system/01-800.jpg 800w, /articles/self-reasoning-system/01-1200.jpg 1200w, /articles/self-reasoning-system/01.jpg 1600w" width="1600"><figcaption>Concept Architecture — by Suzume</figcaption></img></figure>
+<p>How do I build a system that reasons?</p>
+<p>Well… here goes.</p>
+<p>I will call the system Leah.</p>
+<p>One day, I give Leah a simple problem.</p>
+<blockquote><p><em>A traveler visits a museum and buys </em><strong><em>2 postcards</em></strong><em> for </em><strong><em>€1 each</em></strong><em> and </em><strong><em>1 souvenir magnet</em></strong><em> for </em><strong><em>€3</em></strong><em>. How much does the traveler spend altogether?</em></p></blockquote>
+<h2>Layer One — The Semantic World</h2>
+<figure data-mood="articles-self-reasoning-system-02"><img alt="Digital illustration of a sphere of glowing node clusters joined by colored threads, floating in a dark corridor. Nodes carry concept labels such as Artistic Empathy, Quantum Computing Algorithms, transport and care." decoding="async" height="735" loading="lazy" sizes="(min-width: 940px) 900px, 100vw" src="/articles/self-reasoning-system/02.jpg" srcset="/articles/self-reasoning-system/02-800.jpg 800w, /articles/self-reasoning-system/02.jpg 1243w" width="1243"><figcaption>Semantic World — Courtesy of GeminiAI</figcaption></img></figure>
+<p>First, she transforms the question into a <strong>semantic representation</strong>.</p>
+<p>This is her way of understanding not just the words, but the structure beneath them: the objects, the quantities, the relationships, the values.</p>
+<p>Everything she needs for reconstruction lives here.</p>
+<h2>Layer Two — The Reasoning Space</h2>
+<figure data-mood="articles-self-reasoning-system-03"><img alt="Digital illustration of four colored spiral galaxies, green, orange, magenta and cyan-pink, circling a bright central web of linked nodes and translucent shards in a dark starfield." decoding="async" height="1024" loading="lazy" sizes="(min-width: 940px) 900px, 100vw" src="/articles/self-reasoning-system/03.jpg" srcset="/articles/self-reasoning-system/03-800.jpg 800w, /articles/self-reasoning-system/03.jpg 1024w" width="1024"/><figcaption>Reasoning Space Imagination — Courtesy of GeminiAI</figcaption></figure>
+<p>Next, Leah lifts the semantic meaning into a new form: a <strong>reasoning representation</strong>, a map inside what I call the <em>reasoning space</em>.</p>
+<p>In this space lie the <strong>points of reason</strong>. I can’t fully explain them yet — they’re abstract. But once the question becomes a reasoning vector in this space, the real magic begins.</p>
+<h2>The Reasoning Core</h2>
+<figure data-mood="articles-self-reasoning-system-04"><img alt="Digital illustration of a glowing blue wireframe cube in a dark starfield. A golden particle path spirals around the cube down to a bright point beside the line 'The traveler spends a total of five euros.'" decoding="async" height="1024" loading="lazy" sizes="(min-width: 940px) 900px, 100vw" src="/articles/self-reasoning-system/04.jpg" srcset="/articles/self-reasoning-system/04-800.jpg 800w, /articles/self-reasoning-system/04.jpg 1024w" width="1024"/><figcaption>Reasoning Core World — Courtesy of GeminiAI</figcaption></figure>
+<p>At the center of Leah is her heart — <strong>the reasoning core</strong>. (Maybe it’d be best to use brain, but heart sounds better).</p>
+<p>To Leah, reasoning is change.</p>
+<p>It is simply a journey through vector space, a glide from one hyperplane to another.</p>
+<p>The core takes the reasoning vector and shifts it,</p>
+<p>then shifts it again,</p>
+<p>and again</p>
+<p>each step a small piece of thought.</p>
+<p>Each movement edges her closer to the solution.</p>
+<p>After several iterations, she arrives at a final point in that space.<br/> When this point is translated back into human form, it becomes:</p>
+<blockquote><p><strong><em>The traveler spends a total of five euros.</em></strong></p></blockquote>
+<h2>Interpretability</h2>
+<figure data-mood="articles-self-reasoning-system-05"><img alt="Digital illustration of a glowing cube and golden spiral annotated with labels such as unembedding layer and semantic world mapping. A bottom strip traces the reasoning path: identify currency, calculate total amount, output final amount." decoding="async" height="1024" loading="lazy" sizes="(min-width: 940px) 900px, 100vw" src="/articles/self-reasoning-system/05.jpg" srcset="/articles/self-reasoning-system/05-800.jpg 800w, /articles/self-reasoning-system/05.jpg 1024w" width="1024"/><figcaption>Interpretability of Reasoning Core Imagination — Courtesy of GeminiAI</figcaption></figure>
+<p>Fortunately, Leah’s vector transformation is not a “black-box”.</p>
+<p>Each vector change and vector is interpretable, an <strong>unembedding layer</strong> can pull the reasoning vectors back into the semantic world, and from there into plain, human language. You can also visualise the path of reasoning.</p>
+<h2>The Idea</h2>
+<figure data-mood="articles-self-reasoning-system-06"><img alt="Digital illustration of two glowing paths through vector space, Problem A to Solution A above and Problem B to Solution B below. Blue arrows copy the captured transformation sequence from the first path onto the second." decoding="async" height="1024" loading="lazy" sizes="(min-width: 940px) 900px, 100vw" src="/articles/self-reasoning-system/06.jpg" srcset="/articles/self-reasoning-system/06-800.jpg 800w, /articles/self-reasoning-system/06.jpg 1024w" width="1024"/><figcaption>Reusable Reasoning Path — Courtesy of GeminiAI</figcaption></figure>
+<p>Reasoning is nothing more than a path through vector space.</p>
+<p>If you can capture that path — the shift from beginning to end — you can reuse it.</p>
+<p>Apply the same sequence of transformations to a similar problem,and you’ll land on the correct answer <strong>without running the entire system again.</strong></p>
+<p class="post-end"><img alt="" height="30" loading="lazy" src="/assets/img/seal-64.png" width="30"/></p>
+</div>
+<footer class="post-foot">
+<p class="post-origin">First published on Medium. <a href="https://suzume1.medium.com/a-self-reasoning-system-6e3af08b9b2d">Read it there →</a></p>
+<nav aria-label="More articles" class="nears"><a class="near" data-own="cards-interpretability-trap" href="../../articles/interpretability-trap/"><img alt="" height="1067" loading="lazy" src="/assets/cards/interpretability-trap.jpg" width="800"/><span><span class="item-kind">Newer</span><span class="near-title">The Interpretability Trap</span></span></a><a class="near" data-own="articles-the-mind-and-its-power-01" href="../../articles/the-mind-and-its-power/"><img alt="" height="919" loading="lazy" src="/articles/the-mind-and-its-power/01.jpg" width="736"/><span><span class="item-kind">Older</span><span class="near-title">26 Oct 2025 — The Mind and Its Power</span></span></a></nav>
+<p class="more"><a href="../../#articles">All articles →</a></p>
+</footer>
+</article>
+</main>
+<footer class="foot">© 2026 David Adeshina Arungbemi</footer>
+<div class="contact" id="contact" popover aria-label="Contact">
+  <p>If you like what I do — or disagree with any of it — I'd like to hear from you.</p>
+  <dl><div><dt>Email</dt><dd><a href="mailto:arungbemiADavid@outlook.com">Send me an email →</a></dd></div><div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/davidadeshina">linkedin.com/in/davidadeshina</a></dd></div><div><dt>GitHub</dt><dd><a href="https://github.com/davidAdeshinaArungbemi">davidAdeshinaArungbemi</a> &nbsp;·&nbsp; <a href="https://github.com/suzume-hue">suzume-hue</a></dd></div><div><dt>Writing</dt><dd><a href="https://suzume1.medium.com/">suzume1.medium.com</a></dd></div><div><dt>Papers</dt><dd><a href="https://doi.org/10.5281/zenodo.21294610">Zenodo</a> &nbsp;·&nbsp; <a href="https://doi.org/10.1109/ACCESS.2025.3602871">IEEE Access</a></dd></div><div><dt>Company</dt><dd><a href="https://gyronics.com">gyronics.com</a></dd></div></dl>
+</div>
+</body>
+</html>
