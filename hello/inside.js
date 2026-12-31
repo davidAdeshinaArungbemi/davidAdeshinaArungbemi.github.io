@@ -23,7 +23,9 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !e.defaultPrevented) host.escape(); });
   window.addEventListener('storage', function (e) {                  // light or dark, changed on hello
     if (e.key !== 'scheme-hello' || !e.newValue) return;
+    root.setAttribute('data-swapping', '');                         // at once, as on hello itself: a fade goes grey halfway
     root.setAttribute('data-scheme', e.newValue);
+    setTimeout(function () { root.removeAttribute('data-swapping'); }, 60);
     document.dispatchEvent(new CustomEvent('schemechange'));
   });
 })();

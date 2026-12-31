@@ -4,8 +4,11 @@
 @property --veil     { syntax: "<color>"; inherits: true; initial-value: #262b31; }
 @property --veil-2   { syntax: "<color>"; inherits: true; initial-value: #292c33; }
 
+/* the Magazine's pixel letters, as a web font. One square is a tenth of the size, so sizes go in steps of 5px. */
+@font-face { font-family: "Magazine Pixel"; font-weight: 400 700; font-display: swap; src: url(pixel.woff) format("woff"); }
 
-:root { --gap: 16px; --ease: cubic-bezier(.3, .1, .1, 1); }
+
+:root { --pixel: "Magazine Pixel", "Space Grotesk", system-ui, sans-serif; --gap: 16px; --ease: cubic-bezier(.3, .1, .1, 1); }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { --page: var(--ground); background: var(--ground); color: var(--ink); -webkit-text-size-adjust: 100%; transition: --ground .6s, --veil .6s, --veil-2 .6s; }
@@ -29,9 +32,9 @@ a { color: inherit; }
 /* ---- the opening ---- */
 main { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 0 var(--edge) clamp(16px, 2.6vw, 36px); }
 .intro { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 23rem); gap: 1.5rem clamp(2rem, 6vw, 7rem); align-items: center; padding-block: clamp(8px, 2dvh, 28px); }
-.intro h1 { max-width: 21em; font-size: clamp(1.7rem, min(3.5vw, 6dvh), 3.6rem); letter-spacing: -.028em; }
+.intro h1 { max-width: 24em; font: 400 35px/1.2 var(--pixel); font-size: round(down, clamp(25px, min(2.9vw, 5dvh), 55px), 5px); letter-spacing: 0; }
 .now { display: grid; gap: .8rem; font-size: 1rem; line-height: 1.45; color: var(--ink-2); }
-.now dt { font: 500 .95rem/1.4 var(--sans); color: var(--ink); }
+.now dt { margin-bottom: .15rem; font: 400 15px/1.3 var(--pixel); color: var(--ink); }
 .now strong { color: var(--ink); font-weight: 600; }
 .textlink { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
 
@@ -41,16 +44,16 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 0
 .doors { flex: none; display: flex; gap: var(--gap); min-height: 0; }
 .door { position: relative; flex: 1 1 0; min-width: 0; background: var(--ground-3); color: var(--ink); }
 .door-card { display: flex; flex-direction: column; width: 100%; height: 100%; text-align: left; border-top: 10px solid var(--accent); background: var(--ground-3); text-decoration: none; }
-.door-pic { flex: none; height: clamp(96px, 100dvh - 505px, 17.2vw); overflow: hidden; background: var(--ground-2); }   /* on a short screen the pictures give way, never the words */
+.door-pic { flex: none; height: clamp(88px, 100dvh - var(--rest, 602px), 17.2vw); overflow: hidden; background: var(--ground-2); }   /* on a short screen the pictures give way, never the words */
 .door-pic :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
 .door-pic video { object-position: 50% 22%; }
-.door-title { padding: 1.05rem 1.2rem .35rem; font: 700 clamp(1.3rem, 1.85vw, 1.85rem)/1.1 var(--sans); letter-spacing: -.02em; text-wrap: balance; }
+.door-title { padding: 1.05rem 1.2rem .35rem; font: 400 20px/1.1 var(--pixel); font-size: round(down, clamp(15px, 1.95vw, 35px), 5px); }
 .door-line { flex: 1 0 auto; padding: 0 1.2rem 1rem; color: var(--ink-2); line-height: 1.42; }
-.door-count { padding: .8rem 1.2rem; background: var(--accent); color: var(--on-accent); font: 500 1.05rem/1.3 var(--sans); }
+.door-count { padding: .8rem 1.2rem; background: var(--accent); color: var(--on-accent); font: 400 15px/1.5 var(--pixel); }
 .door-card:hover .door-pic :is(img, video) { transform: scale(1.04); }
 .door:has(.door-card:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
 .door-card:focus-visible { outline: none; }
-.door-bar { display: none; background: var(--accent); color: var(--on-accent); font: 500 1.1rem/1.2 var(--sans); }
+.door-bar { display: none; background: var(--accent); color: var(--on-accent); font: 400 20px/1.2 var(--pixel); }
 .door-bar:hover span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
 .door-bar:focus-visible { outline: 3px solid var(--ink); outline-offset: -6px; }
 .room { display: none; }
@@ -83,14 +86,14 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 0
 /* ---- inside a card: the index on the left, the chosen piece on the right ---- */
 .room { min-width: 0; min-height: 0; flex-direction: column; gap: clamp(8px, 1.6dvh, 18px); padding: clamp(10px, 1.8dvh, 20px) clamp(16px, 2.2vw, 34px) clamp(14px, 2.4dvh, 28px); border-top: 10px solid var(--accent); }
 .room-head { flex: none; display: flex; align-items: center; justify-content: space-between; font-family: var(--sans); }
-.room-head h2 { font-weight: 700; font-size: clamp(1.4rem, 2vw, 1.9rem); }
+.room-head h2 { font: 400 25px/1.2 var(--pixel); letter-spacing: 0; }
 .room-head h2:focus { outline: none; }
 .close-btn { display: inline-flex; align-items: center; gap: .45em; min-height: 44px; font: 500 1rem/1.2 var(--sans); color: var(--ink-2); }
 .close-btn:hover { color: var(--ink); }
 .close-btn span { font-size: 1.6rem; line-height: 1; }
 .stage { flex: 1; min-height: 0; position: relative; }
 
-.group { padding: 0 .7rem; font: 700 1rem/1.3 var(--sans); letter-spacing: 0; color: var(--accent); }
+.group { padding: 0 .7rem; font: 400 15px/1.5 var(--pixel); letter-spacing: 0; color: var(--accent); }
 .group span { font-weight: 400; color: var(--ink-2); }
 .pick { width: 100%; text-align: left; font-family: var(--sans); color: var(--ink); }
 .pick:focus-visible { outline-offset: -3px; }
@@ -127,14 +130,14 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 0
 .is-reading .room-head { gap: 0 1.5rem; }
 .is-reading .room-head :is(.reading, .tool) { display: block; }
 .is-reading :is(h2, .filter, .stage) { display: none; }
-.sheet { flex: 1; min-height: 0; background: var(--ground-2); animation: arrive .3s both; }
+.sheet { flex: 1; min-height: 0; overflow: hidden; background: var(--ground-2); animation: arrive .3s both; }
 iframe { display: block; width: 100%; height: 100%; border: 0; }
 
 /* the CV and Yarn Self, over everything */
 .over { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--ground); color: var(--ink); }
 .over[open] { display: flex; flex-direction: column; }
 .over-bar { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 6px var(--edge); font-family: var(--sans); }
-.over-bar h2 { font-size: 1.15rem; }
+.over-bar h2 { font: 400 20px/1.2 var(--pixel); letter-spacing: 0; }
 .over iframe { flex: 1; min-height: 0; }
 
 /* the wall: every piece as a small square, cut from one sheet (worlds.jpg) */
@@ -198,7 +201,10 @@ iframe { display: block; width: 100%; height: 100%; border: 0; }
 .glass a:hover { outline: 2px solid var(--accent); outline-offset: 1px; }
 .room.is-full { position: fixed; inset: 0; z-index: 9; display: flex; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border-inline: 0; border-bottom: 0; background: var(--ground); color: var(--ink); padding-block: 4px 12px; gap: 4px; visibility: visible; animation: none; }
 
-/* ---- short laptop screens and tablets on their side ---- */
+/* ---- short laptop screens and tablets on their side. --rest is the height of everything on the opening but the pictures. ---- */
+@media (min-width: 861px) and (max-height: 850px), (min-width: 861px) and (max-width: 1100px) { .intro { grid-template-columns: minmax(0, 1fr) minmax(0, 28rem); column-gap: 2.5rem; } }
+@media (min-width: 861px) and (max-height: 740px) { :root { --rest: 540px; } }
+@media (min-width: 861px) and (max-width: 1240px) { :root { --rest: 605px; } }
 @media (min-width: 861px) and (max-height: 740px), (min-width: 861px) and (max-width: 1100px) {
   .now { font-size: .95rem; line-height: 1.4; gap: .5rem; }
   .door-title { padding-top: .8rem; }
@@ -213,14 +219,14 @@ iframe { display: block; width: 100%; height: 100%; border: 0; }
 /* ---- phones: the doors are five bands, and the page may run a little past one screen ---- */
 @media (max-width: 860px) {
   .intro { display: contents; }
-  .intro h1 { max-width: none; margin: .5rem 0 1.1rem; font-size: clamp(1.45rem, 6.4vw, 2.4rem); }
+  .intro h1 { max-width: none; margin: .5rem 0 1.1rem; font-size: round(down, clamp(15px, 5.6vw, 35px), 5px); }
   .doors { flex: none; flex-direction: column; gap: 10px; }
   .now { order: 3; margin-top: 1.6rem; }
   .door-card { display: grid; grid-template-columns: 34% 1fr; grid-template-rows: 1fr auto; min-height: 104px; border-top: 0; border-left: 8px solid var(--accent); }
   .door-pic { grid-row: 1 / 3; height: 100%; min-height: 104px; position: relative; }
   .door-pic :is(img, video) { position: absolute; inset: 0; }
-  .door-title { align-self: end; padding: .6rem .9rem .1rem; font-size: 1.2rem; }
-  .door-count { padding: 0 .9rem .7rem; background: none; color: var(--accent); font-size: 1rem; }
+  .door-title { align-self: end; padding: .6rem .9rem .3rem; font-size: 20px; }
+  .door-count { padding: 0 .9rem .7rem; background: none; color: var(--accent); }
   .door-line { display: none; }
 
   /* a topic open: its room, and the other four as a row of bars that stays at the bottom of the screen */
@@ -229,7 +235,7 @@ iframe { display: block; width: 100%; height: 100%; border: 0; }
   .is-open .is-current { grid-column: 1 / -1; grid-row: 1; width: 0; min-width: 100%; }     /* so each bar is as wide as its own word needs */
   .is-open .is-current .room { display: flex; }
   .is-open .door:not(.is-current) { grid-row: 2; position: sticky; bottom: 0; z-index: 1; box-shadow: 0 0 0 8px var(--page); }
-  .is-open .door:not(.is-current) .door-bar { display: grid; place-items: center; width: 100%; min-height: 52px; padding: .3rem .2rem; font: 500 clamp(.72rem, 3.5vw, .95rem)/1.15 var(--sans); text-align: center; text-wrap: balance; }
+  .is-open .door:not(.is-current) .door-bar { display: grid; place-items: center; width: 100%; min-height: 52px; padding: .3rem .2rem; font: 400 clamp(10px, 3.3vw, 15px)/1.2 var(--pixel); text-align: center; }
   .room { padding: 6px 14px 16px; }
 
   /* one list; a tapped title opens its piece right there */

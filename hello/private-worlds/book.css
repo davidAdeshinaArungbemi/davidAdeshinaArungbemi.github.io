@@ -1,0 +1,100 @@
+/* Private Worlds, to read on the page. The look is the book's own: its typefaces, its gold, the signs beside each
+   speaker, and the green of its cover for reading in the dark. One chapter shows at a time (book.js). */
+@font-face { font-family: "PW Display"; font-display: swap; src: url(display.woff) format("woff"); }
+@font-face { font-family: "PW Display"; font-style: italic; font-display: swap; src: url(display-italic.woff) format("woff"); }
+@font-face { font-family: "PW Text"; font-display: swap; src: url(text.woff) format("woff"); }
+@font-face { font-family: "PW Text"; font-style: italic; font-display: swap; src: url(text-italic.woff) format("woff"); }
+@font-face { font-family: "PW Label"; font-display: swap; src: url(label.woff) format("woff"); }
+
+:root[data-direction="hello"] { --paper: #061A1B; --lift: #0D2728; --ink: #EDE6D6; --soft: #B9B19C; --gold: #DDB868; --rule: #6E6238; --on-gold: #14110A; }
+:root[data-direction="hello"][data-scheme="light"] { --paper: #FCFAF5; --lift: #F2EDE1; --ink: #1B1A17; --soft: #5A554B; --gold: #7C5D22; --rule: #C9B27C; --on-gold: #FFFFFF; }
+html { background: var(--paper); scroll-padding-top: 60px; }
+.book { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.22rem/1.68 "PW Text", "Source Serif 4", Georgia, serif; font-synthesis: none; -webkit-text-size-adjust: 100%; }
+.book :is(p, h1, h2, h3, ul, ol) { margin: 0; padding: 0; }
+.book :is(ul, ol) { list-style: none; }
+.book :is(a, button):focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.symbols { position: absolute; width: 0; height: 0; }
+.sign { width: 2.1rem; height: 2.1rem; color: var(--gold); flex: none; }
+.who .sign { stroke-width: 1.5; }
+.dot { fill: currentColor; stroke: none; }
+h1, h2 { font: 400 clamp(2.1rem, 1.5rem + 2.6vw, 3.1rem)/1.12 "PW Display", Georgia, serif; text-wrap: balance; }
+h1:focus, h2:focus { outline: none; }
+
+/* the bar over the chapters */
+.book-bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: .3rem; padding: 3px clamp(12px, 3vw, 36px); background: var(--paper); box-shadow: 0 -12px 0 var(--paper); border-bottom: 1px solid var(--rule); font: 500 1rem/1.2 var(--sans); }
+.book-bar button { min-width: 44px; min-height: 44px; padding: 0 .6rem; border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer; }
+.book-bar button:first-child { margin-left: -.6rem; }
+.book-bar button:hover { color: var(--gold); }
+.book-bar button:disabled { opacity: .3; cursor: default; color: var(--ink); }
+.book-bar p { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; color: var(--soft); font-weight: 400; }
+.at-contents .book-bar, .at-contents .next { display: none; }
+
+/* the first page: the cover, and the way to every chapter */
+.opening { display: grid; grid-template-columns: minmax(0, 23rem) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; max-width: 68rem; margin: 0 auto; padding: clamp(28px, 5vw, 56px) clamp(18px, 4vw, 44px) 3rem; }
+.opening img { display: block; width: 100%; height: auto; box-shadow: 0 18px 60px rgb(0 0 0 / .35); }
+.under { font: italic 400 1.35rem/1.35 "PW Display", Georgia, serif; color: var(--soft); text-wrap: balance; }
+.opening .under { margin-top: .5rem; }
+.by { margin-top: 1rem !important; font: 500 1rem/1.4 var(--sans); }
+.by span { margin-left: .6rem; color: var(--soft); font-weight: 400; }
+.btns { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin-top: 1.4rem !important; font: 500 1.05rem/1.2 var(--sans); }
+.btns a { display: inline-flex; align-items: center; min-height: 48px; color: var(--ink); text-underline-offset: .25em; }
+.btns .start { padding: 0 1.2rem; background: var(--gold); color: var(--on-gold); text-decoration: none; }
+.btns .start:hover { text-decoration: underline; }
+.contents { margin-top: 1.6rem !important; padding-top: .5rem !important; border-top: 1px solid var(--rule); columns: 16rem 2; column-gap: 2rem; }
+.contents li { break-inside: avoid; }
+.contents a { display: grid; grid-template-columns: 3rem 1fr; align-items: center; min-height: 40px; color: inherit; font: 400 1.32rem/1.2 "PW Display", Georgia, serif; text-decoration: none; }
+.contents span { color: var(--gold); font-style: italic; }
+.contents a:hover { color: var(--gold); }
+.contents [aria-current] { background: var(--lift); }
+
+/* a chapter */
+.chapter { max-width: 37rem; margin: 0 auto; padding: clamp(2.2rem, 6vw, 4rem) clamp(18px, 4vw, 30px) 1rem; }
+.chapter header { margin-bottom: 2.4rem; text-align: center; }
+.chapter header::after { content: ""; display: block; width: 3.4rem; height: 1px; margin: 1.5rem auto 0; background: var(--rule); }
+.chapter .num { color: var(--gold); font: italic 400 1.5rem/1.2 "PW Display", Georgia, serif; }
+.chapter > p { margin-top: 1.1rem; }
+.first::first-letter { float: left; margin: .09em .1em 0 0; color: var(--gold); font: 400 3.5em/.76 "PW Display", Georgia, serif; }
+.chapter > .mid { text-align: center; }
+.chapter > .stage { margin: 1.5rem 0; color: var(--soft); font-style: italic; text-align: center; }
+.chapter > .line { margin: 1.9rem 0; font: italic 400 1.78rem/1.32 "PW Display", Georgia, serif; text-align: center; text-wrap: balance; }
+.chapter > .last { margin-top: 2.6rem; color: var(--gold); }
+.chapter > .leaf { margin: 1.8rem 0; color: var(--gold); font: italic 400 1.4rem/1 "PW Display", Georgia, serif; text-align: center; }
+.chapter > .vision { margin: 1.6rem 0; color: var(--soft); font-style: italic; text-align: center; text-wrap: pretty; }
+
+/* who is speaking */
+.who { display: flex; align-items: center; gap: .5rem; color: var(--soft); font: 400 .95rem/1.25 "PW Label", ui-monospace, monospace; }
+.who small { display: block; font-size: 1em; color: var(--gold); }
+.say { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr); gap: 0 1.3rem; margin-top: 1.3rem; }
+.say .who { flex-direction: column; align-items: flex-end; gap: .15rem; padding-top: .3rem; text-align: right; }
+.god { margin-top: 1.3rem; padding-left: 1.2rem; border-left: 2px solid var(--rule); }
+.god .who { margin-bottom: .3rem; color: var(--gold); }
+.chapter > .who.mid { justify-content: center; margin: 1.9rem 0 -1.5rem; color: var(--gold); }
+
+/* the page of signs */
+.signs { max-width: 56rem; }
+.signs h3 { margin: 2.2rem 0 1.2rem; color: var(--gold); font: 400 1.05rem/1.2 "PW Label", ui-monospace, monospace; text-align: center; }
+.signs ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.8rem 1.2rem; }
+.signs li { width: 14rem; display: grid; align-content: start; justify-items: center; text-align: center; }
+.signs .sign { width: 4.2rem; height: 4.2rem; }
+.signs b { margin-top: .5rem; font: 400 1.45rem/1.2 "PW Display", Georgia, serif; }
+.signs li span { color: var(--soft); font: italic 400 1.25rem/1.25 "PW Display", Georgia, serif; text-wrap: balance; }
+
+/* on to the next chapter */
+.next { max-width: 37rem; margin: 2.4rem auto 0; padding: 0 clamp(18px, 4vw, 30px) 4rem; }
+.next a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; padding: .6rem 0; border-top: 1px solid var(--rule); color: var(--ink); font: 400 1.45rem/1.2 "PW Display", Georgia, serif; text-decoration: none; }
+.next a::after { content: "→"; color: var(--gold); font-family: var(--sans); }
+.next a:hover { color: var(--gold); }
+
+@media (max-width: 760px) {
+  .book { font-size: 1.14rem; line-height: 1.62; }
+  .opening { grid-template-columns: 1fr; gap: 24px; }
+  .opening img { max-width: 15rem; margin: 0 auto; }
+  .chapter header { margin-bottom: 1.8rem; }
+  .chapter > .line { font-size: 1.55rem; }
+  .say { grid-template-columns: 1fr; gap: .15rem; padding-left: 1rem; }
+  .say .who { flex-direction: row; align-items: center; justify-content: flex-start; gap: .5rem; padding: 0; text-align: left; }
+  .who small { display: inline; margin-left: .5rem; }
+  .signs li { width: 9.6rem; }
+}
+@media print { .book-bar, .next { display: none; } }
