@@ -6,6 +6,11 @@
 
 :root { --sans: "Space Grotesk", system-ui, sans-serif; --serif: "Source Serif 4", Georgia, serif; --edge: clamp(16px, 3vw, 44px); }
 
+/* Reading an article: a soft charcoal or a warm white, whatever its topic, with no glow (David, 31 Dec 2026: the topic's colour
+   "doesnt match the image"; "a nice shade of dark and nice shade of white good for reading"). The panel around it wears it too. */
+[data-mood="reading"] { --ground: #17181A; --ground-2: #202225; --ground-3: #2B2E32; --ink: #E3E1DC; --ink-2: #B1AEA7; --line: #3B3D41; --accent: #A9C4E4; --on-accent: #0D1620; --glow: #17181A; --veil: #17181A; --veil-2: #17181A; }
+[data-scheme="light"][data-mood="reading"], [data-scheme="light"] [data-mood="reading"] { --ground: #FAF8F4; --ground-2: #F1EEE8; --ground-3: #E6E2DA; --ink: #23211E; --ink-2: #57534D; --line: #D9D4CA; --accent: #35567A; --on-accent: #FFFFFF; --glow: #FAF8F4; --veil: #FAF8F4; --veil-2: #FAF8F4; }
+
 /* the header */
 .head { flex: none; display: flex; align-items: center; gap: 0 1.1rem; padding: 10px var(--edge); font: 500 1rem/1.2 var(--sans); }
 .name { color: var(--ink); display: inline-flex; align-items: center; min-height: 44px; font-size: 1.15rem; text-decoration: none; }

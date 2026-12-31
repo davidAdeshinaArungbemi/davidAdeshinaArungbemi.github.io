@@ -6,6 +6,8 @@
 .bars a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 0; }
 .foot { padding: 1.5rem var(--edge); border-top: 1px solid var(--line); color: var(--ink-2); font: 400 1rem/1.4 var(--sans); }
 .phil { margin-top: 24px; }
+/* an article's pictures sit straight on the page, with no frame */
+[data-mood="reading"] :is(.post-body > figure, .post-cover) { padding: 0; border-top: 0; background: none; }
 /* opened inside hello: its header, bars and footer are already around the page */
 .is-inside :is(.head, .bars, .foot, .skip) { display: none; }
 @media (max-width: 860px) {

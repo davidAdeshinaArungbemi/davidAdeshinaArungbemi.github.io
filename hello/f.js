@@ -67,7 +67,7 @@
   }
 
   /* Reading: the page opens inside the Articles card, where the index was. On a phone it takes the whole screen. */
-  var articles = find('articles'), shelf = articles.querySelector('.room'), sheet = null;
+  var articles = find('articles'), shelf = articles.querySelector('.room'), sheet = null, own = articles.dataset.mood;
   function frame(page, title) {                            // a new frame each time, so Back never steps through old ones
     var f = document.createElement('iframe');
     f.src = page;
@@ -171,9 +171,10 @@
     });
     body.classList.toggle('is-open', !!state);
     var d = state && find(state.kind);
-    root.setAttribute('data-mood', d ? d.dataset.mood : 'default');
     if (d) { show(d, state.id); if (state.kind === 'worlds') fit(); }
     var li = state && state.read && rows(d).filter(function (x) { return x.dataset.id === state.id; })[0];
+    articles.setAttribute('data-mood', li ? 'reading' : own);          // an article is read on plain dark or white
+    root.setAttribute('data-mood', d ? d.dataset.mood : 'default');
     if (li) openSheet(li); else closeSheet();
     clips(!state);
     document.title = d ? (li ? li.querySelector('h3').textContent : d.getAttribute('aria-label')) + ' · ' + title : title;

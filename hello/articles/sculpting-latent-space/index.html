@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-direction="hello" data-default-scheme="dark" data-mood="topic-visualisation">
+<html lang="en" data-direction="hello" data-default-scheme="dark" data-mood="reading">
 <head>
 <script src="../../inside.js?v=8943df87" data-to="#articles/sculpting-latent-space/read"></script>
 <meta charset="utf-8">
@@ -15,9 +15,9 @@
 <link rel="icon" href="/assets/img/seal-32.png" sizes="32x32" type="image/png">
 <link rel="stylesheet" href="/assets/design/style.css">
 <link rel="stylesheet" href="/assets/design/moods.css">
-<link rel="stylesheet" href="../../shell.css?v=dbdc1360">
+<link rel="stylesheet" href="../../shell.css?v=bdaee5a8">
 <script src="/assets/design/scheme.js"></script>
-<link rel="stylesheet" href="../../page.css?v=83b2ed02">
+<link rel="stylesheet" href="../../page.css?v=844440f3">
 <script defer src="/assets/design/mood.js"></script>
 <script defer src="/assets/design/page.js"></script>
 </head>
@@ -41,7 +41,7 @@
 <p class="post-byline"><img alt="" height="22" src="/assets/img/seal-64.png" width="22"/> Suzume <span>· David Adeshina Arungbemi</span></p>
 </div></header>
 
-<figure class="post-cover" data-mood="articles-sculpting-latent-space-cover"><img alt="" height="900" src="/articles/sculpting-latent-space/cover.jpg" width="1200"/></figure>
+<figure class="post-cover"><img alt="" height="900" src="/articles/sculpting-latent-space/cover.jpg" width="1200"/></figure>
 <div class="post-body">
 <p class="opening">There’s a moment every machine learning engineer knows. You’ve trained your model. The accuracy looks good on paper. Then you deploy it in the real world, and someone performs a gesture slightly differently from how your dataset expected — a little slower, a little looser — and your model confidently classifies it as something else entirely. A false positive. And there’s nothing you can do about it short of collecting more data and retraining from scratch.</p>
 <p>I hit this wall while working on a wearable gesture recognition system. And instead of doing the obvious thing — gathering more data — I started asking a different question.</p>
@@ -63,7 +63,7 @@
 <p>The goal isn’t to rebuild the sculpture. It’s to work with what exists — to make incremental, targeted adjustments that preserve the foundational structure while allowing the system to respond to the unexpected.</p>
 <hr/>
 <h2>From Black Box to Glass Box</h2>
-<figure data-mood="articles-sculpting-latent-space-01"><img alt="Diagram of a pipeline: gesture IMU signal, feature extraction, prior NN model, classification algorithm. The NN model is distilled into a mathematical approximation that takes the same features and sends its latent features to the classifier." decoding="async" height="1113" loading="lazy" sizes="(min-width: 940px) 900px, 100vw" src="/articles/sculpting-latent-space/01.jpg" srcset="/articles/sculpting-latent-space/01-800.jpg 800w, /articles/sculpting-latent-space/01-1200.jpg 1200w, /articles/sculpting-latent-space/01.jpg 1600w" width="1600"><figcaption>General Architecture</figcaption></img></figure>
+<figure><img alt="Diagram of a pipeline: gesture IMU signal, feature extraction, prior NN model, classification algorithm. The NN model is distilled into a mathematical approximation that takes the same features and sends its latent features to the classifier." decoding="async" height="1113" loading="lazy" sizes="(min-width: 940px) 900px, 100vw" src="/articles/sculpting-latent-space/01.jpg" srcset="/articles/sculpting-latent-space/01-800.jpg 800w, /articles/sculpting-latent-space/01-1200.jpg 1200w, /articles/sculpting-latent-space/01.jpg 1600w" width="1600"><figcaption>General Architecture</figcaption></img></figure>
 <p>The first problem was transparency. Standard neural networks are notoriously opaque. They learn through millions of parameter adjustments and end up as inscrutable mathematical objects. You can’t reach inside and nudge a cluster. There’s nothing to grab.</p>
 <p>So I turned to a technique called <strong>geometric distillation</strong>.</p>
 <p>The idea is to take the complex, frozen neural network — the “black box” — and project its behaviour onto a simpler, interpretable structure called a <strong>Linear Basis Function model</strong>. Think of it like tracing the outline of a complex sculpture in wire. The wire isn’t the sculpture. But it captures the essential shape, and crucially, wire <em>bends</em>.</p>
