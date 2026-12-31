@@ -36,10 +36,13 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 0
 .about-label { margin-bottom: .6rem; color: var(--ink-2); font: 400 20px/1.1 var(--pixel); }     /* plain letters, no box (his choice) */
 .intro h1 { font: 400 50px/1.15 var(--pixel); font-size: round(down, clamp(20px, min(100cqi / 12.4, 7dvh), 75px), 5px); letter-spacing: 0; }     /* the longer interest fits one line */
 .intro h1 span { display: block; }
-.bring { margin-top: .9rem; font: 400 1.5rem/1.35 var(--serif); font-size: clamp(1.25rem, 100cqi / 30.5, 2.2rem); color: var(--ink-2); text-wrap: balance; }     /* upright and grey, his choice over the italic */
+.bias { margin-top: .6rem; color: var(--ink-2); font: 400 20px/1.1 var(--pixel); }
+.bring { margin-top: 1rem; font: 400 1.5rem/1.35 var(--serif); font-size: clamp(1.2rem, 100cqi / 38.4, 2.1rem); color: var(--ink-2); text-wrap: balance; }     /* upright and grey, his choice over the italic */
 .now { display: grid; gap: .8rem; font-size: 1rem; line-height: 1.45; color: var(--ink-2); }
 .now dt { margin-bottom: .15rem; font: 400 15px/1.3 var(--pixel); color: var(--ink); }
 .now dt span { margin-left: .5em; color: var(--ink-2); }
+.now dt b { font-weight: 400; }
+@media (max-width: 420px) { .now dt b { display: none; } }     /* the year goes on small phones, so the label stays on one line */
 .now dd { text-wrap: pretty; }
 .now strong { color: var(--ink); font-weight: 600; }
 .textlink { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
@@ -50,7 +53,7 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 0
 .doors { flex: none; display: flex; gap: var(--gap); min-height: 0; }
 .door { position: relative; flex: 1 1 0; min-width: 0; background: var(--ground-3); color: var(--ink); }
 .door-card { display: flex; flex-direction: column; width: 100%; height: 100%; text-align: left; border-top: 10px solid var(--accent); background: var(--ground-3); text-decoration: none; }
-.door-pic { flex: none; height: clamp(88px, 100dvh - var(--rest, 568px), 17.2vw); overflow: hidden; background: var(--ground-2); }   /* on a short screen the pictures give way, never the words */
+.door-pic { flex: none; height: clamp(88px, 100dvh - var(--rest, 614px), 17.2vw); overflow: hidden; background: var(--ground-2); }   /* on a short screen the pictures give way, never the words */
 .door-pic :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
 .door-pic video { object-position: 50% 22%; }
 [data-kind="projects"] .door-pic { background: #f6f4ee; }        /* the picture's own paper, so its sprites are never cut */
@@ -211,8 +214,8 @@ iframe { display: block; width: 100%; height: 100%; border: 0; }
 
 /* ---- short laptop screens and tablets on their side. --rest is the height of everything on the opening but the pictures. ---- */
 @media (min-width: 861px) and (max-height: 850px), (min-width: 861px) and (max-width: 1100px) { .intro { grid-template-columns: minmax(0, 1fr) minmax(0, 28rem); column-gap: 2.5rem; } }
-@media (min-width: 861px) and (max-height: 740px) { :root { --rest: 537px; } }
-@media (min-width: 861px) and (max-width: 1240px) { :root { --rest: 570px; } }
+@media (min-width: 861px) and (max-height: 740px) { :root { --rest: 556px; } }
+@media (min-width: 861px) and (max-width: 1240px) { :root { --rest: 614px; } }
 @media (min-width: 861px) and (max-height: 740px), (min-width: 861px) and (max-width: 1100px) {
   .now { font-size: .95rem; line-height: 1.4; gap: .5rem; }
   .door-title { padding-top: .8rem; }
@@ -230,6 +233,7 @@ iframe { display: block; width: 100%; height: 100%; border: 0; }
   .about { margin: .3rem 0 1.2rem; }
   .about-label { margin-bottom: .5rem; }
   .intro h1 { font-size: round(down, clamp(15px, 100cqi / 12.4, 55px), 5px); }
+  .bias { margin-top: .4rem; font-size: 15px; }
   .bring { margin-top: .6rem; font-size: 1.25rem; }
   .doors { flex: none; flex-direction: column; gap: 10px; }
   .now { order: 3; margin-top: 1.6rem; }
